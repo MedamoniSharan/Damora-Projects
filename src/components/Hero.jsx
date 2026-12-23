@@ -8,6 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 export default function Hero({ onExplore }) {
   const pinRef = useRef(null);
   const textGroupRef = useRef(null);
+  const buildingIntroRef = useRef(null);
   const buildingRef = useRef(null);
   const cloudLeftRef = useRef(null);
   const cloudRightRef = useRef(null);
@@ -30,10 +31,10 @@ export default function Hero({ onExplore }) {
           ease: 'power3.out',
         });
 
-        gsap.from(buildingRef.current, {
-          y: 35,
+        gsap.from(buildingIntroRef.current, {
+          y: 28,
           opacity: 0,
-          duration: 1.05,
+          duration: 0.95,
           ease: 'power2.out',
         });
 
@@ -44,24 +45,27 @@ export default function Hero({ onExplore }) {
             start: 'top top',
             end: '+=2400',
             pin: true,
-            scrub: 0.85,
+            scrub: 0.6,
             anticipatePin: 1,
           },
         });
 
         // Phase 1 (0 -> 0.45): Building rises & zooms over the hero text while text drifts down & fades
-        tl.to(
+        tl.fromTo(
           buildingRef.current,
+          { yPercent: 0, scale: 1, opacity: 1 },
           {
             yPercent: -26,
             scale: 1.15,
+            opacity: 1,
             ease: 'none',
             duration: 0.55,
           },
           0
         )
-          .to(
+          .fromTo(
             textGroupRef.current,
+            { y: 0, scale: 1, opacity: 1 },
             {
               y: 55,
               scale: 0.95,
@@ -91,10 +95,12 @@ export default function Hero({ onExplore }) {
             },
             0
           )
-          .to(
+          .fromTo(
             smokeRef.current,
+            { yPercent: 0, opacity: 0.45 },
             {
-              yPercent: -22,
+              yPercent: -35,
+              opacity: 1,
               ease: 'none',
               duration: 0.85,
             },
@@ -193,20 +199,22 @@ export default function Hero({ onExplore }) {
 
       {/* Layer 2 (z-20): Architectural Building Cutout Rising Over Hero Text */}
       <div
-        ref={buildingRef}
-        className="pointer-events-none absolute -bottom-[6%] left-1/2 z-20 w-[115%] max-w-[920px] -translate-x-1/2 will-change-transform sm:-bottom-[10%] sm:w-[86%] md:-bottom-[16%]"
+        ref={buildingIntroRef}
+        className="pointer-events-none absolute -bottom-[6%] left-1/2 z-20 w-[115%] max-w-[920px] -translate-x-1/2 sm:-bottom-[10%] sm:w-[86%] md:-bottom-[16%]"
       >
-        <img
-          src="/images/hero-house-cutout.png"
-          alt="Damora Projects architectural villa"
-          className="h-auto w-full object-contain drop-shadow-[0_24px_45px_rgba(0,0,0,0.18)]"
-        />
+        <div ref={buildingRef} className="will-change-transform">
+          <img
+            src="/images/hero-house-cutout.png"
+            alt="Damora Projects architectural villa"
+            className="h-auto w-full object-contain drop-shadow-[0_24px_45px_rgba(0,0,0,0.18)]"
+          />
+        </div>
       </div>
 
       {/* Layer 3 (z-25): Bottom Rising White Mist/Smoke */}
       <div
         ref={smokeRef}
-        className="pointer-events-none absolute -bottom-16 left-0 right-0 z-25 h-[190px] bg-gradient-to-t from-white via-white/80 to-transparent"
+        className="pointer-events-none absolute -bottom-24 left-0 right-0 z-25 h-[130px] bg-gradient-to-t from-white via-white/75 to-transparent opacity-45"
       />
 
       {/* Layer 4 (z-30): White SVG Outline Wordmark Tracing During Scroll */}
