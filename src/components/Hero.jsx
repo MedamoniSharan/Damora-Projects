@@ -129,9 +129,9 @@ export default function Hero({ onExplore }) {
             {
               opacity: 0,
               ease: 'none',
-              duration: 0.25,
+              duration: 0.2,
             },
-            0.55
+            0.5
           )
           .fromTo(
             maskedWordmarkRef.current,
@@ -164,7 +164,7 @@ export default function Hero({ onExplore }) {
       {/* Layer 1 (z-10): Centered Headline, Subheadline & Black Pill CTA in Upper Sky */}
       <div
         ref={textGroupRef}
-        className="relative z-10 mx-auto flex max-w-[960px] flex-col items-center px-5 pt-24 text-center sm:pt-28 md:pt-32"
+        className="relative z-10 mx-auto flex max-w-[960px] flex-col items-center px-5 pt-20 text-center sm:pt-24 md:pt-[84px]"
       >
         <h1 className="hero-intro text-[36px] font-semibold leading-[1.06] tracking-[-0.04em] text-[#111111] sm:text-[60px] md:text-[78px]">
           <span className="opacity-65">Precision </span>
@@ -194,7 +194,7 @@ export default function Hero({ onExplore }) {
       {/* Layer 2 (z-20): Architectural Building Cutout Rising Over Hero Text */}
       <div
         ref={buildingRef}
-        className="pointer-events-none absolute bottom-[-2%] left-1/2 z-20 w-[125%] max-w-[1260px] -translate-x-1/2 will-change-transform sm:w-[96%] md:bottom-[-6%]"
+        className="pointer-events-none absolute -bottom-[6%] left-1/2 z-20 w-[115%] max-w-[920px] -translate-x-1/2 will-change-transform sm:-bottom-[10%] sm:w-[86%] md:-bottom-[16%]"
       >
         <img
           src="/images/hero-house-cutout.png"
