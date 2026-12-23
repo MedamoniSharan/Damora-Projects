@@ -170,14 +170,14 @@ export default function Hero({ onExplore }) {
       {/* Layer 1 (z-10): Centered Headline, Subheadline & Black Pill CTA in Upper Sky */}
       <div
         ref={textGroupRef}
-        className="relative z-10 mx-auto flex max-w-[960px] flex-col items-center px-5 pt-20 text-center sm:pt-24 md:pt-[84px]"
+        className="relative z-10 mx-auto flex max-w-[960px] flex-col items-center px-5 pt-16 text-center sm:pt-20 md:pt-[74px]"
       >
         <h1 className="hero-intro text-[36px] font-semibold leading-[1.06] tracking-[-0.04em] text-[#111111] sm:text-[60px] md:text-[78px]">
           <span className="opacity-65">Precision </span>
           <span>in Planning</span>
         </h1>
 
-        <p className="hero-intro mt-3 max-w-[540px] text-[13.5px] leading-[1.55] text-[#666666] sm:text-[15.5px]">
+        <p className="hero-intro mt-2.5 max-w-[540px] text-[13.5px] leading-[1.55] text-[#666666] sm:text-[15.5px]">
           Preconstruction.{' '}
           <span className="font-medium text-[#111111]">
             Project &amp; Construction Management.
@@ -185,7 +185,7 @@ export default function Hero({ onExplore }) {
           Estimation.
         </p>
 
-        <div className="hero-intro mt-6">
+        <div className="hero-intro mt-4 sm:mt-5">
           <button
             type="button"
             onClick={onExplore}
@@ -200,7 +200,7 @@ export default function Hero({ onExplore }) {
       {/* Layer 2 (z-20): Architectural Building Cutout Rising Over Hero Text */}
       <div
         ref={buildingIntroRef}
-        className="pointer-events-none absolute -bottom-[6%] left-1/2 z-20 w-[115%] max-w-[920px] -translate-x-1/2 sm:-bottom-[10%] sm:w-[86%] md:-bottom-[16%]"
+        className="pointer-events-none absolute -bottom-[4%] left-1/2 z-20 w-[138%] max-w-[1440px] -translate-x-1/2 sm:-bottom-[6%] sm:w-[110%] md:-bottom-[8%] md:w-[104%]"
       >
         <div ref={buildingRef} className="will-change-transform">
           <img
