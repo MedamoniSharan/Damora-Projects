@@ -25,10 +25,10 @@ export default function Navbar({ onOpenModal, onScrollTo }) {
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         scrolled
           ? 'bg-white/92 backdrop-blur-md border-b border-[#EAEAEA] text-[#111111]'
-          : 'bg-gradient-to-b from-black/45 to-transparent text-white'
+          : 'bg-transparent text-[#111111]'
       }`}
     >
-      <div className="mx-auto flex h-[74px] max-w-[1320px] items-center justify-between px-6 md:px-10">
+      <div className="mx-auto flex h-[68px] max-w-[1320px] items-center justify-between px-5 sm:px-6 md:px-10">
         {/* Geometric Wordmark */}
         <a
           href="#top"
@@ -36,31 +36,27 @@ export default function Navbar({ onOpenModal, onScrollTo }) {
             e.preventDefault();
             onScrollTo('top');
           }}
-          className="flex items-center gap-2.5 text-[15px] font-extrabold uppercase tracking-[0.12em]"
+          className="flex items-center gap-2.5 text-[14px] font-extrabold uppercase tracking-[0.12em] text-[#111111] sm:text-[15px]"
         >
-          <span
-            className={`inline-block h-3.5 w-3.5 rotate-45 border-2 transition-colors ${
-              scrolled ? 'border-[#111111]' : 'border-white'
-            }`}
-          />
+          <span className="inline-block h-3.5 w-3.5 rotate-45 border-2 border-[#111111]" />
           <span>DAMORA PROJECTS</span>
         </a>
 
         {/* Centered Editorial Nav */}
-        <nav className="hidden items-center gap-8 text-[13.5px] font-medium lg:flex">
+        <nav className="hidden items-center gap-8 text-[13.5px] font-medium text-[#111111] lg:flex">
           {navItems.map((item) => (
             <button
               key={item.target}
               type="button"
               onClick={() => onScrollTo(item.target)}
-              className="transition-opacity hover:opacity-65"
+              className="transition-opacity hover:opacity-60"
             >
               {item.label}
             </button>
           ))}
         </nav>
 
-        {/* Right Solid Pill CTA */}
+        {/* Right Solid Black Pill CTA */}
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -72,11 +68,7 @@ export default function Navbar({ onOpenModal, onScrollTo }) {
                 ctaLabel: 'Request Consultation',
               })
             }
-            className={`btn-press hidden rounded-full px-5 py-2.5 text-[12.5px] font-medium sm:inline-flex ${
-              scrolled
-                ? 'bg-[#111111] text-white hover:bg-[#2a2a2a]'
-                : 'bg-white text-[#111111] hover:bg-white/90'
-            }`}
+            className="btn-press hidden rounded-full bg-[#111111] px-5 py-2.5 text-[12.5px] font-medium text-white hover:bg-[#2a2a2a] sm:inline-flex"
           >
             Book Consultation
           </button>
@@ -84,11 +76,7 @@ export default function Navbar({ onOpenModal, onScrollTo }) {
           <button
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className={`inline-flex h-9 w-9 items-center justify-center rounded-full border lg:hidden ${
-              scrolled
-                ? 'border-[#E5E5E5] text-[#111111]'
-                : 'border-white/40 text-white'
-            }`}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#111111]/25 bg-white/50 text-[#111111] backdrop-blur-xs lg:hidden"
             aria-label="Toggle menu"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -98,7 +86,7 @@ export default function Navbar({ onOpenModal, onScrollTo }) {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[#ECECEC] bg-white px-6 py-5 text-[#111111] lg:hidden">
+        <div className="border-t border-[#ECECEC] bg-white px-6 py-5 text-[#111111] shadow-xl lg:hidden">
           <div className="flex flex-col gap-3 text-[15px] font-medium">
             {navItems.map((item) => (
               <button

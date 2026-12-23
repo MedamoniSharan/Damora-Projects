@@ -37,11 +37,11 @@
   background: #777777;
 }
 
-/* Image-masked giant DAMARU wordmark */
-.damaru-masked-text {
-  background-image: url('/images/prop-island-retreat.jpg');
+/* Image-masked giant DAMORA wordmark */
+.damora-masked-text {
+  background-image: url('/images/hero-house.jpg');
   background-size: cover;
-  background-position: center 45%;
+  background-position: center 55%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

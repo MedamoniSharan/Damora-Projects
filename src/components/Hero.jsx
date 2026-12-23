@@ -5,117 +5,254 @@ import { ArrowRight } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function Hero({ onExplore, onBookCall }) {
-  const sectionRef = useRef(null);
-  const bgRef = useRef(null);
-  const contentRef = useRef(null);
-  const maskTextRef = useRef(null);
+export default function Hero({ onExplore }) {
+  const pinRef = useRef(null);
+  const textGroupRef = useRef(null);
+  const buildingRef = useRef(null);
+  const cloudLeftRef = useRef(null);
+  const cloudRightRef = useRef(null);
+  const smokeRef = useRef(null);
+  const svgOutlineRef = useRef(null);
+  const svgTextRef = useRef(null);
+  const maskedWordmarkRef = useRef(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-
-        tl.from(contentRef.current.querySelectorAll('.hero-reveal'), {
-          y: 36,
+        // Initial subtle entrance on load
+        gsap.from(textGroupRef.current.querySelectorAll('.hero-intro'), {
+          y: 26,
           opacity: 0,
-          duration: 0.95,
-          stagger: 0.12,
+          duration: 0.9,
+          stagger: 0.1,
+          ease: 'power3.out',
         });
 
-        // Full-bleed hero image parallax scrub
-        gsap.to(bgRef.current, {
-          yPercent: 14,
-          scale: 1.06,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        });
-
-        // Image-masked DAMARU wordmark reveal
-        gsap.from(maskTextRef.current, {
-          y: 40,
+        gsap.from(buildingRef.current, {
+          y: 35,
           opacity: 0,
-          duration: 1.0,
+          duration: 1.05,
           ease: 'power2.out',
+        });
+
+        // Pinned ScrollTrigger choreography matching findrealestate.com
+        const tl = gsap.timeline({
           scrollTrigger: {
-            trigger: maskTextRef.current,
-            start: 'top 85%',
-            once: true,
+            trigger: pinRef.current,
+            start: 'top top',
+            end: '+=2400',
+            pin: true,
+            scrub: 0.85,
+            anticipatePin: 1,
           },
         });
+
+        // Phase 1 (0 -> 0.45): Building rises & zooms over the hero text while text drifts down & fades
+        tl.to(
+          buildingRef.current,
+          {
+            yPercent: -26,
+            scale: 1.15,
+            ease: 'none',
+            duration: 0.55,
+          },
+          0
+        )
+          .to(
+            textGroupRef.current,
+            {
+              y: 55,
+              scale: 0.95,
+              opacity: 0,
+              ease: 'none',
+              duration: 0.38,
+            },
+            0
+          )
+          .to(
+            cloudLeftRef.current,
+            {
+              xPercent: -12,
+              opacity: 0.4,
+              ease: 'none',
+              duration: 0.55,
+            },
+            0
+          )
+          .to(
+            cloudRightRef.current,
+            {
+              xPercent: 12,
+              opacity: 0.4,
+              ease: 'none',
+              duration: 0.55,
+            },
+            0
+          )
+          .to(
+            smokeRef.current,
+            {
+              yPercent: -22,
+              ease: 'none',
+              duration: 0.85,
+            },
+            0
+          )
+          // SVG white outline wordmark fades in & traces stroke over rising building
+          .fromTo(
+            svgOutlineRef.current,
+            { opacity: 0 },
+            { opacity: 1, ease: 'none', duration: 0.2 },
+            0.12
+          )
+          .fromTo(
+            svgTextRef.current,
+            { strokeDashoffset: 1200 },
+            { strokeDashoffset: 0, ease: 'none', duration: 0.45 },
+            0.12
+          )
+          // Phase 2 (0.55 -> 0.88): Building & outline cross-fade out into solid image-masked DAMORA wordmark
+          .to(
+            buildingRef.current,
+            {
+              opacity: 0,
+              scale: 1.2,
+              ease: 'none',
+              duration: 0.3,
+            },
+            0.55
+          )
+          .to(
+            svgOutlineRef.current,
+            {
+              opacity: 0,
+              ease: 'none',
+              duration: 0.25,
+            },
+            0.55
+          )
+          .fromTo(
+            maskedWordmarkRef.current,
+            { opacity: 0, scale: 0.97 },
+            { opacity: 1, scale: 1, ease: 'none', duration: 0.3 },
+            0.56
+          );
       });
-    }, sectionRef);
+    }, pinRef);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <div id="top" ref={sectionRef}>
-      {/* Full-Bleed Architectural Hero */}
-      <section className="relative flex min-h-[82vh] items-center justify-center overflow-hidden bg-[#111111] px-5 pb-12 pt-24 text-white sm:min-h-[88vh] sm:px-6 sm:pt-20">
+    <section
+      id="top"
+      ref={pinRef}
+      className="relative h-screen w-full overflow-hidden bg-gradient-to-b from-[#9FC3E6] via-[#DCE9F4] to-[#F6E4D4]"
+    >
+      {/* Soft Sky Clouds Backdrop */}
+      <div
+        ref={cloudLeftRef}
+        className="pointer-events-none absolute -left-24 top-[14%] z-0 h-[360px] w-[420px] rounded-full bg-white/55 blur-3xl"
+      />
+      <div
+        ref={cloudRightRef}
+        className="pointer-events-none absolute -right-24 top-[18%] z-0 h-[360px] w-[420px] rounded-full bg-white/55 blur-3xl"
+      />
+
+      {/* Layer 1 (z-10): Centered Headline, Subheadline & Black Pill CTA in Upper Sky */}
+      <div
+        ref={textGroupRef}
+        className="relative z-10 mx-auto flex max-w-[960px] flex-col items-center px-5 pt-24 text-center sm:pt-28 md:pt-32"
+      >
+        <h1 className="hero-intro text-[36px] font-semibold leading-[1.06] tracking-[-0.04em] text-[#111111] sm:text-[60px] md:text-[78px]">
+          <span className="opacity-65">Precision </span>
+          <span>in Planning</span>
+        </h1>
+
+        <p className="hero-intro mt-3 max-w-[540px] text-[13.5px] leading-[1.55] text-[#666666] sm:text-[15.5px]">
+          Preconstruction.{' '}
+          <span className="font-medium text-[#111111]">
+            Project &amp; Construction Management.
+          </span>{' '}
+          Estimation.
+        </p>
+
+        <div className="hero-intro mt-6">
+          <button
+            type="button"
+            onClick={onExplore}
+            className="btn-press inline-flex items-center gap-2.5 rounded-full bg-[#111111] px-6 py-3 text-[13px] font-medium text-white shadow-lg hover:bg-[#2a2a2a]"
+          >
+            Explore Projects
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </div>
+
+      {/* Layer 2 (z-20): Architectural Building Cutout Rising Over Hero Text */}
+      <div
+        ref={buildingRef}
+        className="pointer-events-none absolute bottom-[-2%] left-1/2 z-20 w-[125%] max-w-[1260px] -translate-x-1/2 will-change-transform sm:w-[96%] md:bottom-[-6%]"
+      >
         <img
-          ref={bgRef}
-          src="/images/prop-comporta-beach.jpg"
-          alt="Damora Projects architectural excellence"
-          className="absolute inset-0 h-full w-full object-cover opacity-75 will-change-transform"
+          src="/images/hero-house-cutout.png"
+          alt="Damora Projects architectural villa"
+          className="h-auto w-full object-contain drop-shadow-[0_24px_45px_rgba(0,0,0,0.18)]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/70" />
+      </div>
 
-        <div
-          ref={contentRef}
-          className="relative z-10 mx-auto max-w-[920px] text-center"
+      {/* Layer 3 (z-25): Bottom Rising White Mist/Smoke */}
+      <div
+        ref={smokeRef}
+        className="pointer-events-none absolute -bottom-16 left-0 right-0 z-25 h-[190px] bg-gradient-to-t from-white via-white/80 to-transparent"
+      />
+
+      {/* Layer 4 (z-30): White SVG Outline Wordmark Tracing During Scroll */}
+      <div
+        ref={svgOutlineRef}
+        className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center px-6 opacity-0"
+      >
+        <svg
+          viewBox="0 0 1000 220"
+          className="w-full max-w-[920px] overflow-visible"
+          aria-hidden="true"
         >
-          <p className="hero-reveal text-[12px] font-medium uppercase tracking-[0.2em] text-white/80">
-            Vaughan • Kingston • Greater Toronto Area
-          </p>
-          <h1 className="hero-reveal mt-4 text-[36px] font-semibold leading-[1.06] tracking-[-0.035em] sm:text-[58px] md:text-[84px]">
-            Precision in Planning.
-            <br />
-            Excellence in Delivery.
-          </h1>
-          <p className="hero-reveal mx-auto mt-6 max-w-[560px] text-[15px] leading-[1.6] text-white/85 md:text-[17px]">
-            End-to-end Preconstruction, Project Management, Construction Management,
-            and Estimation — transforming vision into landmark developments.
-          </p>
-
-          <div className="hero-reveal mt-8 flex flex-col items-center justify-center gap-3 sm:mt-9 sm:flex-row sm:gap-3.5">
-            <button
-              type="button"
-              onClick={onExplore}
-              className="btn-press inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-[13.5px] font-medium text-[#111111] hover:bg-white/90 sm:w-auto"
-            >
-              Explore Projects
-              <ArrowRight className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={onBookCall}
-              className="btn-press inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/40 bg-white/10 px-7 py-3.5 text-[13.5px] font-medium text-white backdrop-blur-sm hover:bg-white/20 sm:w-auto"
-            >
-              Schedule Consultation
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Oversized Image-Masked Brand Reveal (findrealestate.com signature) */}
-      <section className="overflow-hidden bg-white py-14 md:py-20">
-        <div ref={maskTextRef} className="mx-auto max-w-[1320px] px-6 text-center">
-          <h2 className="damaru-masked-text select-none text-[21vw] font-extrabold uppercase leading-[0.86] tracking-[-0.05em] md:text-[17vw]">
+          <text
+            ref={svgTextRef}
+            x="50%"
+            y="165"
+            textAnchor="middle"
+            fill="none"
+            stroke="#FFFFFF"
+            strokeWidth="2.5"
+            strokeDasharray="1200"
+            strokeDashoffset="1200"
+            style={{
+              fontFamily: "'Plus Jakarta Sans', sans-serif",
+              fontWeight: 800,
+              fontSize: '185px',
+              letterSpacing: '-0.04em',
+            }}
+          >
             DAMORA
-          </h2>
-          <p className="mt-4 text-[12px] font-medium uppercase tracking-[0.28em] text-[#888888]">
-            Project &amp; Construction Management
-          </p>
-        </div>
-      </section>
-    </div>
+          </text>
+        </svg>
+      </div>
+
+      {/* Layer 5 (z-35): Final Image-Masked Solid DAMORA Wordmark */}
+      <div
+        ref={maskedWordmarkRef}
+        className="pointer-events-none absolute inset-0 z-35 flex flex-col items-center justify-center px-6 opacity-0"
+      >
+        <h2 className="damora-masked-text select-none text-[20vw] font-extrabold uppercase leading-[0.86] tracking-[-0.05em] md:text-[16vw]">
+          DAMORA
+        </h2>
+        <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#444444] sm:text-[12px]">
+          Projects • Precision in Planning. Excellence in Delivery.
+        </p>
+      </div>
+    </section>
   );
 }
