@@ -86,10 +86,10 @@ export default function Navbar({ onOpenModal, onScrollTo }) {
 
           <button
             type="button"
-            onClick={() => onScrollTo('how-it-works')}
+            onClick={() => onScrollTo('about-us')}
             className="py-2 transition-colors hover:text-[#111111]"
           >
-            Company
+            About Us
           </button>
 
           <div

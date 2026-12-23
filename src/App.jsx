@@ -10,6 +10,7 @@ import ExpertAgents from './components/ExpertAgents';
 import InvestmentFacilities from './components/InvestmentFacilities';
 import InvestmentOffers from './components/InvestmentOffers';
 import SmartSelectionCTA from './components/SmartSelectionCTA';
+import AboutUs from './components/AboutUs';
 import Footer from './components/Footer';
 import ActionModal from './components/ActionModal';
 
@@ -108,6 +109,17 @@ export default function App() {
               title: `Reserve ${offer.title}`,
               subtitle: `${offer.location} • Minimum ${offer.investLabel}: ${offer.investAmount} • Projected IRR: ${offer.irr}`,
               ctaLabel: 'Confirm reservation inquiry',
+            })
+          }
+        />
+
+        <AboutUs
+          onGetConsultation={() =>
+            setModal({
+              title: 'Schedule a consultation',
+              subtitle:
+                'Connect with Damaru Projects for Preconstruction, Project Management, Construction Management, or Estimation.',
+              ctaLabel: 'Request consultation',
             })
           }
         />
