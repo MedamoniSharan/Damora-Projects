@@ -18,7 +18,7 @@ const CORE_SERVICES = [
   },
   {
     num: '3',
-    title: 'Construction',
+    title: 'Construction Management',
     copy: 'On-site supervision, trade scheduling, safety compliance, and rigorous quality assurance through handover.',
   },
   {

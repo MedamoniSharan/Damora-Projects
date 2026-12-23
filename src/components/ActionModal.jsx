@@ -169,6 +169,9 @@ export default function ActionModal({ modal, onClose }) {
             >
               {modal.ctaLabel || 'Request private viewing'}
             </button>
+            <p className="pt-2 text-center text-[11.5px] text-[#888888]">
+              +1 519 991 6897 • info@damaruprojects.ca • Mon – Fri: 08:00 AM – 05:00 PM
+            </p>
           </form>
         )}
       </div>
