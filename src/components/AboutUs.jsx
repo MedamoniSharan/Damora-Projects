@@ -90,7 +90,7 @@ export default function AboutUs() {
               ))}
             </p>
 
-            <div className="mt-10 grid grid-cols-1 gap-8 border-t border-[#EFEFEF] pt-8 text-[14px] leading-[1.7] text-[#555555] md:grid-cols-2">
+            <div className="mt-10 grid grid-cols-1 gap-8 border-t border-[#EFEFEF] pt-8 text-[15.5px] leading-[1.7] text-[#555555] md:grid-cols-2 md:text-[16.5px]">
               <p>
                 From initial planning and pre-construction through project execution,
                 completion and final handover, we provide strategic oversight, meticulous

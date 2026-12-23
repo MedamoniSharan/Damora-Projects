@@ -75,7 +75,7 @@ export default function HowItWorks({ onStartProject }) {
                 <br />
                 Rewired.
               </h2>
-              <p className="mt-5 max-w-[360px] text-[14.5px] leading-[1.65] text-[#666666]">
+              <p className="mt-5 max-w-[390px] text-[16px] leading-[1.65] text-[#666666] md:text-[17px]">
                 Every project is unique. We align vision, budget, and schedule with
                 disciplined preconstruction and dependable execution.
               </p>
@@ -98,14 +98,14 @@ export default function HowItWorks({ onStartProject }) {
                   key={step.num}
                   className="rewired-row grid grid-cols-1 gap-4 py-8 sm:grid-cols-12 sm:items-start"
                 >
-                  <span className="text-[13px] font-semibold tracking-[0.06em] text-[#999999] sm:col-span-2">
+                  <span className="text-[15px] font-semibold tracking-[0.06em] text-[#999999] sm:col-span-2 sm:pt-1.5 md:text-[16px]">
                     {step.num}
                   </span>
                   <div className="sm:col-span-10">
-                    <h3 className="text-[22px] font-medium tracking-[-0.02em] text-[#111111]">
+                    <h3 className="text-[25px] font-medium tracking-[-0.02em] text-[#111111] sm:text-[28px] md:text-[32px]">
                       {step.title}
                     </h3>
-                    <p className="mt-2.5 max-w-[520px] text-[14px] leading-[1.65] text-[#666666]">
+                    <p className="mt-3 max-w-[560px] text-[15.5px] leading-[1.65] text-[#555555] md:text-[17px]">
                       {step.description}
                     </p>
                   </div>

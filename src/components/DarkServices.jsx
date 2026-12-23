@@ -108,7 +108,7 @@ export default function DarkServices({ onOpenModal, onScrollTo }) {
                 <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#444444] text-[12px] font-medium text-white">
                   {srv.num}
                 </span>
-                <p className="max-w-[340px] text-[14px] leading-[1.6] text-[#A8A8A8]">
+                <p className="max-w-[360px] text-[15.5px] leading-[1.6] text-[#B5B5B5] md:text-[16.5px]">
                   {srv.copy}
                 </p>
               </div>
