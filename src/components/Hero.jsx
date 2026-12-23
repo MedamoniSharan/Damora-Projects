@@ -205,7 +205,7 @@ export default function Hero({ onExplore }) {
         <div ref={buildingRef} className="will-change-transform">
           <img
             src="/images/hero-house-cutout.png"
-            alt="Damora Projects architectural villa"
+            alt="Damaru Projects architectural villa"
             className="h-auto w-full object-contain drop-shadow-[0_24px_45px_rgba(0,0,0,0.18)]"
           />
         </div>
@@ -244,18 +244,18 @@ export default function Hero({ onExplore }) {
               letterSpacing: '-0.04em',
             }}
           >
-            DAMORA
+            DAMARU
           </text>
         </svg>
       </div>
 
-      {/* Layer 5 (z-35): Final Image-Masked Solid DAMORA Wordmark */}
+      {/* Layer 5 (z-35): Final Image-Masked Solid DAMARU Wordmark */}
       <div
         ref={maskedWordmarkRef}
         className="pointer-events-none absolute inset-0 z-35 flex flex-col items-center justify-center px-6 opacity-0"
       >
         <h2 className="damora-masked-text select-none text-[20vw] font-extrabold uppercase leading-[0.86] tracking-[-0.05em] md:text-[16vw]">
-          DAMORA
+          DAMARU
         </h2>
         <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#444444] sm:text-[12px]">
           Projects • Precision in Planning. Excellence in Delivery.

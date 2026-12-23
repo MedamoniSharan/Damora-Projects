@@ -39,7 +39,7 @@ export default function Navbar({ onOpenModal, onScrollTo }) {
           className="flex items-center gap-2.5 text-[14px] font-extrabold uppercase tracking-[0.12em] text-[#111111] sm:text-[15px]"
         >
           <span className="inline-block h-3.5 w-3.5 rotate-45 border-2 border-[#111111]" />
-          <span>DAMORA PROJECTS</span>
+          <span>DAMARU PROJECTS</span>
         </a>
 
         {/* Centered Editorial Nav */}
@@ -62,7 +62,7 @@ export default function Navbar({ onOpenModal, onScrollTo }) {
             type="button"
             onClick={() =>
               onOpenModal({
-                title: 'Start a Project with Damora Projects',
+                title: 'Start a Project with Damaru Projects',
                 subtitle:
                   'Preconstruction, Project Management, Construction Management, and Estimation tailored to your timeline and budget.',
                 ctaLabel: 'Request Consultation',
@@ -106,7 +106,7 @@ export default function Navbar({ onOpenModal, onScrollTo }) {
               onClick={() => {
                 setMobileOpen(false);
                 onOpenModal({
-                  title: 'Start a Project with Damora Projects',
+                  title: 'Start a Project with Damaru Projects',
                   subtitle: '21 Meadowdale Road, Vaughan • +1 519 991 6897',
                   ctaLabel: 'Request Consultation',
                 });

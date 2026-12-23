@@ -5,7 +5,7 @@ export default function SmartSelectionCTA({ onGetConsultation }) {
     <section className="relative flex min-h-[460px] items-center justify-center overflow-hidden bg-[#111111] px-6 py-24 text-center text-white">
       <img
         src="/images/cta-couple.jpg"
-        alt="Damora Projects client delivery"
+        alt="Damaru Projects client delivery"
         loading="lazy"
         className="absolute inset-0 h-full w-full object-cover opacity-45"
       />
@@ -13,7 +13,7 @@ export default function SmartSelectionCTA({ onGetConsultation }) {
 
       <div className="relative z-10 mx-auto max-w-[720px]">
         <h2 className="text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] sm:text-[48px] md:text-[56px]">
-          Build With Damora Projects.
+          Build With Damaru Projects.
           <br />
           We&apos;ll Help You Get There.
         </h2>

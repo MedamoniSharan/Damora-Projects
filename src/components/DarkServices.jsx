@@ -94,7 +94,7 @@ export default function DarkServices({ onOpenModal, onScrollTo }) {
     >
       <div className="mx-auto max-w-[1320px] px-6 md:px-10">
         <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#888888]">
-          How Damora Projects Can Help You
+          How Damaru Projects Can Help You
         </p>
 
         {/* Giant Stacked Service Rows (findrealestate.com signature dark band) */}
@@ -127,7 +127,7 @@ export default function DarkServices({ onOpenModal, onScrollTo }) {
             type="button"
             onClick={() =>
               onOpenModal({
-                title: 'Get Started with Damora Projects',
+                title: 'Get Started with Damaru Projects',
                 subtitle:
                   'Tell us about your upcoming Preconstruction, Project Management, Construction Management, or Estimation needs.',
                 ctaLabel: 'Request Proposal',
@@ -135,7 +135,7 @@ export default function DarkServices({ onOpenModal, onScrollTo }) {
             }
             className="btn-press inline-flex items-center gap-2.5 rounded-full border border-white/30 px-7 py-3.5 text-[13px] font-medium text-white hover:border-white hover:bg-white hover:text-[#111111]"
           >
-            Get Started with Damora Projects
+            Get Started with Damaru Projects
             <ArrowRight className="h-4 w-4" />
           </button>
         </div>
@@ -173,7 +173,7 @@ export default function DarkServices({ onOpenModal, onScrollTo }) {
                           onOpenModal({
                             title: card.title,
                             subtitle:
-                              'Detailed quantity take-offs, feasibility budgeting, and value engineering by Damora Projects.',
+                              'Detailed quantity take-offs, feasibility budgeting, and value engineering by Damaru Projects.',
                             ctaLabel: 'Request Estimate',
                           });
                         } else {
