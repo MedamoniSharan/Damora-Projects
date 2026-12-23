@@ -158,8 +158,13 @@ export default function Footer({ onScrollTo }) {
         </div>
 
         {/* Giant Editorial Wordmark (findrealestate.com signature) */}
-        <div className="mt-16 overflow-hidden border-b border-[#242424] pb-6">
-          <div className="select-none text-[18vw] font-extrabold uppercase leading-[0.82] tracking-[-0.05em] text-white md:text-[14.5vw]">
+        <div className="mt-16 flex items-center gap-6 overflow-hidden border-b border-[#242424] pb-6 md:gap-10">
+          <img
+            src="/images/damaru-logo.png"
+            alt="Damaru Projects logo"
+            className="h-[11vw] w-auto shrink-0 object-contain brightness-0 invert md:h-[9.5vw]"
+          />
+          <div className="select-none text-[16vw] font-extrabold uppercase leading-[0.82] tracking-[-0.05em] text-white md:text-[13.5vw]">
             DAMARU
           </div>
         </div>

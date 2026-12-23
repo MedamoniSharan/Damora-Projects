@@ -29,7 +29,7 @@ export default function Navbar({ onOpenModal, onScrollTo }) {
       }`}
     >
       <div className="mx-auto flex h-[68px] max-w-[1320px] items-center justify-between px-5 sm:px-6 md:px-10">
-        {/* Geometric Wordmark */}
+        {/* Brand Logo & Wordmark */}
         <a
           href="#top"
           onClick={(e) => {
@@ -38,7 +38,11 @@ export default function Navbar({ onOpenModal, onScrollTo }) {
           }}
           className="flex items-center gap-2.5 text-[14px] font-extrabold uppercase tracking-[0.12em] text-[#111111] sm:text-[15px]"
         >
-          <span className="inline-block h-3.5 w-3.5 rotate-45 border-2 border-[#111111]" />
+          <img
+            src="/images/damaru-logo.png"
+            alt="Damaru Projects logo"
+            className="h-7 w-auto object-contain sm:h-8"
+          />
           <span>DAMARU PROJECTS</span>
         </a>
 
