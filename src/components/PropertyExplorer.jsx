@@ -321,7 +321,7 @@ export default function PropertyExplorer({ onSelectProperty }) {
                       {property.location}
                     </p>
 
-                    <div className="mt-3.5 flex items-center justify-between border-t border-[#F3F3F3] pt-3 text-[11px] text-[#666666]">
+                    <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-t border-[#F3F3F3] pt-3 text-[11px] text-[#666666]">
                       <span className="flex items-center gap-1">
                         <Maximize2 className="h-3 w-3 text-[#999999]" />
                         {property.area} m²

@@ -59,7 +59,7 @@ export default function Hero({ onExplore, onBookCall }) {
   return (
     <div id="top" ref={sectionRef}>
       {/* Full-Bleed Architectural Hero */}
-      <section className="relative flex min-h-[88vh] items-center justify-center overflow-hidden bg-[#111111] px-6 pt-20 text-white">
+      <section className="relative flex min-h-[82vh] items-center justify-center overflow-hidden bg-[#111111] px-5 pb-12 pt-24 text-white sm:min-h-[88vh] sm:px-6 sm:pt-20">
         <img
           ref={bgRef}
           src="/images/prop-comporta-beach.jpg"
@@ -75,7 +75,7 @@ export default function Hero({ onExplore, onBookCall }) {
           <p className="hero-reveal text-[12px] font-medium uppercase tracking-[0.2em] text-white/80">
             Vaughan • Kingston • Greater Toronto Area
           </p>
-          <h1 className="hero-reveal mt-4 text-[44px] font-semibold leading-[1.03] tracking-[-0.04em] sm:text-[64px] md:text-[84px]">
+          <h1 className="hero-reveal mt-4 text-[36px] font-semibold leading-[1.06] tracking-[-0.035em] sm:text-[58px] md:text-[84px]">
             Precision in Planning.
             <br />
             Excellence in Delivery.
@@ -85,11 +85,11 @@ export default function Hero({ onExplore, onBookCall }) {
             and Estimation — transforming vision into landmark developments.
           </p>
 
-          <div className="hero-reveal mt-9 flex flex-wrap items-center justify-center gap-3.5">
+          <div className="hero-reveal mt-8 flex flex-col items-center justify-center gap-3 sm:mt-9 sm:flex-row sm:gap-3.5">
             <button
               type="button"
               onClick={onExplore}
-              className="btn-press inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-[13.5px] font-medium text-[#111111] hover:bg-white/90"
+              className="btn-press inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-[13.5px] font-medium text-[#111111] hover:bg-white/90 sm:w-auto"
             >
               Explore Projects
               <ArrowRight className="h-4 w-4" />
@@ -97,7 +97,7 @@ export default function Hero({ onExplore, onBookCall }) {
             <button
               type="button"
               onClick={onBookCall}
-              className="btn-press inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-7 py-3.5 text-[13.5px] font-medium text-white backdrop-blur-sm hover:bg-white/20"
+              className="btn-press inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/40 bg-white/10 px-7 py-3.5 text-[13.5px] font-medium text-white backdrop-blur-sm hover:bg-white/20 sm:w-auto"
             >
               Schedule Consultation
             </button>

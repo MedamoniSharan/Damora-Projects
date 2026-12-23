@@ -90,7 +90,7 @@ export default function DarkServices({ onOpenModal, onScrollTo }) {
     <section
       id="services"
       ref={sectionRef}
-      className="bg-[#111111] py-20 text-white md:py-28"
+      className="bg-[#111111] py-14 text-white md:py-28"
     >
       <div className="mx-auto max-w-[1320px] px-6 md:px-10">
         <p className="text-[12px] font-medium uppercase tracking-[0.16em] text-[#888888]">
@@ -114,7 +114,7 @@ export default function DarkServices({ onOpenModal, onScrollTo }) {
               </div>
 
               <div className="md:col-span-7 md:text-right">
-                <h3 className="text-[40px] font-semibold leading-[1.0] tracking-[-0.04em] text-white sm:text-[56px] lg:text-[72px]">
+                <h3 className="text-[30px] font-semibold leading-[1.05] tracking-[-0.035em] text-white sm:text-[52px] lg:text-[72px]">
                   {srv.title}
                 </h3>
               </div>
@@ -150,7 +150,7 @@ export default function DarkServices({ onOpenModal, onScrollTo }) {
             {SUPPORT_CARDS.map((card) => (
               <div
                 key={card.title}
-                className="support-photo-card group relative aspect-square overflow-hidden bg-[#1D1D1D]"
+                className="support-photo-card group relative aspect-[4/3] overflow-hidden bg-[#1D1D1D] sm:aspect-square"
               >
                 <img
                   src={card.image}

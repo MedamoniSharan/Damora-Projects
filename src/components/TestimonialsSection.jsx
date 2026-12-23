@@ -36,7 +36,7 @@ export default function TestimonialsSection() {
   const current = TESTIMONIALS[active];
 
   return (
-    <section className="bg-[#F5F5F5] py-20 md:py-28">
+    <section className="bg-[#F5F5F5] py-14 md:py-28">
       <div className="mx-auto max-w-[1320px] px-6 md:px-10">
         <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-[#888888]">
           Don&apos;t Take Our Word For It
@@ -73,7 +73,7 @@ export default function TestimonialsSection() {
               ))}
             </div>
 
-            <blockquote className="font-editorial-serif mt-8 text-[26px] leading-[1.35] text-[#111111] sm:text-[32px] md:text-[36px]">
+            <blockquote className="font-editorial-serif mt-6 text-[22px] leading-[1.38] text-[#111111] sm:mt-8 sm:text-[32px] md:text-[36px]">
               &ldquo;{current.quote}&rdquo;
             </blockquote>
 

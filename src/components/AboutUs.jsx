@@ -62,7 +62,7 @@ export default function AboutUs() {
     <section
       id="about-us"
       ref={sectionRef}
-      className="border-t border-[#EFEFEF] bg-white py-20 md:py-28"
+      className="border-t border-[#EFEFEF] bg-white py-14 md:py-28"
     >
       <div className="mx-auto max-w-[1320px] px-6 md:px-10">
         {/* Top Asymmetric Split */}
@@ -81,7 +81,7 @@ export default function AboutUs() {
           <div className="lg:col-span-8">
             <p
               ref={wordsWrapRef}
-              className="text-[28px] font-normal leading-[1.22] tracking-[-0.025em] sm:text-[36px] md:text-[42px]"
+              className="text-[23px] font-normal leading-[1.28] tracking-[-0.025em] sm:text-[34px] md:text-[42px]"
             >
               {STATEMENT.split(' ').map((word, idx) => (
                 <span key={idx} className="reveal-word inline-block mr-[0.26em]">

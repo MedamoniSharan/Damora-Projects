@@ -50,7 +50,7 @@ export default function Footer({ onScrollTo }) {
             </form>
 
             {/* Contact Info Grid */}
-            <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-4">
+            <div className="mt-10 grid grid-cols-2 gap-6 md:mt-12 md:grid-cols-4">
               <div>
                 <p className="text-[11px] uppercase tracking-[0.08em] text-[#777777]">
                   Head Office

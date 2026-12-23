@@ -12,7 +12,7 @@ export default function SmartSelectionCTA({ onGetConsultation }) {
       <div className="absolute inset-0 bg-black/50" />
 
       <div className="relative z-10 mx-auto max-w-[720px]">
-        <h2 className="text-[36px] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-[48px] md:text-[56px]">
+        <h2 className="text-[30px] font-semibold leading-[1.1] tracking-[-0.03em] sm:text-[48px] md:text-[56px]">
           Build With Damaru.
           <br />
           We&apos;ll Help You Get There.
