@@ -9,7 +9,6 @@ import HowItWorks from './components/HowItWorks';
 import DarkServices from './components/DarkServices';
 import FeaturedProjects from './components/FeaturedProjects';
 import PropertyExplorer from './components/PropertyExplorer';
-import TestimonialsSection from './components/TestimonialsSection';
 import SmartSelectionCTA from './components/SmartSelectionCTA';
 import Footer from './components/Footer';
 import ActionModal from './components/ActionModal';
@@ -105,8 +104,6 @@ export default function App() {
         <PropertyExplorer
           onSelectProperty={(property) => setModal({ property })}
         />
-
-        <TestimonialsSection />
 
         <SmartSelectionCTA
           onGetConsultation={() =>
