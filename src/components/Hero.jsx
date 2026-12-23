@@ -200,7 +200,7 @@ export default function Hero({ onExplore }) {
       {/* Layer 2 (z-20): Architectural Building Cutout Rising Over Hero Text */}
       <div
         ref={buildingIntroRef}
-        className="pointer-events-none absolute -bottom-[4%] left-1/2 z-20 w-[138%] max-w-[1440px] -translate-x-1/2 sm:-bottom-[6%] sm:w-[110%] md:-bottom-[8%] md:w-[104%]"
+        className="pointer-events-none absolute -bottom-[14%] left-1/2 z-20 w-[138%] max-w-[1440px] -translate-x-1/2 sm:-bottom-[20%] sm:w-[110%] md:-bottom-[24%] md:w-[104%]"
       >
         <div ref={buildingRef} className="will-change-transform">
           <img
