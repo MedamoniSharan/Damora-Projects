@@ -69,7 +69,7 @@ export default function App() {
             setModal({
               title: 'Book a private call',
               subtitle:
-                'Speak directly with a Horizon Estate senior advisor about upcoming off-market listings and tailored acquisitions.',
+                'Speak directly with a Damaru Projects senior advisor about upcoming off-market listings and tailored acquisitions.',
               ctaLabel: 'Schedule call',
             })
           }

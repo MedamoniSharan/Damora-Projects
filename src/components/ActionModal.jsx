@@ -104,7 +104,7 @@ export default function ActionModal({ modal, onClose }) {
               Request received
             </p>
             <p className="mt-1 text-[13px] text-[#777777]">
-              A Horizon Estate advisor will reach out within 2 hours.
+              A Damaru Projects advisor will reach out within 2 hours.
             </p>
           </div>
         ) : (

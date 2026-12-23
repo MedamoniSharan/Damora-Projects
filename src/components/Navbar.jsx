@@ -30,8 +30,8 @@ export default function Navbar({ onOpenModal, onScrollTo }) {
           }}
           className="flex flex-col text-[12px] font-bold uppercase tracking-[0.06em] leading-[1.08] text-[#111111]"
         >
-          <span>HORIZON</span>
-          <span>ESTATE</span>
+          <span>DAMARU</span>
+          <span>PROJECTS</span>
         </a>
 
         {/* Desktop Nav */}
@@ -46,12 +46,17 @@ export default function Navbar({ onOpenModal, onScrollTo }) {
               onClick={() => onScrollTo('properties')}
               className="flex items-center gap-1 py-2 transition-colors hover:text-[#111111]"
             >
-              Properties
+              Services
               <ChevronDown className="h-3.5 w-3.5 text-[#777777]" />
             </button>
             {openMenu === 'properties' && (
-              <div className="absolute left-0 top-full w-48 border border-[#EAEAEA] bg-white p-1.5 shadow-lg">
-                {['Buy', 'Rent', 'New developments', 'Commercial'].map((item) => (
+              <div className="absolute left-0 top-full w-52 border border-[#EAEAEA] bg-white p-1.5 shadow-lg">
+                {[
+                  'Preconstruction',
+                  'Project Management',
+                  'Construction Management',
+                  'Estimation',
+                ].map((item) => (
                   <button
                     key={item}
                     type="button"

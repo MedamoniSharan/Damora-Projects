@@ -32,32 +32,60 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Middle Contact & Social Row */}
-        <div className="mt-14 grid grid-cols-1 gap-8 border-b border-[#EFEFEF] pb-12 sm:grid-cols-3">
+        {/* Middle Contact, Services, Hours & Social Row */}
+        <div className="mt-14 grid grid-cols-1 gap-8 border-b border-[#EFEFEF] pb-12 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex flex-col text-[12px] font-bold uppercase tracking-[0.06em] leading-[1.08] text-[#111111]">
-              <span>HORIZON</span>
-              <span>ESTATE</span>
+              <span>DAMARU</span>
+              <span>PROJECTS</span>
             </div>
+            <p className="mt-3 text-[12.5px] leading-relaxed text-[#7A7A7A]">
+              21 Meadowdale Road, Vaughan
+            </p>
+            <p className="mt-1.5 text-[12px] text-[#7A7A7A]">
+              Mon – Fri: 08:00 AM – 05:00 PM
+            </p>
           </div>
 
-          <div className="space-y-1 text-[13px] text-[#111111]">
+          <div className="space-y-1.5 text-[13px] text-[#111111]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#9A9A9A]">
+              Contact
+            </p>
             <a
-              href="mailto:sales@horizonestate.com"
+              href="mailto:info@damaruprojects.ca"
               className="block transition-opacity hover:opacity-70"
             >
-              sales@horizonestate.com
+              info@damaruprojects.ca
             </a>
             <a
-              href="tel:+42810351678"
+              href="tel:+15199916897"
               className="block transition-opacity hover:opacity-70"
             >
-              +42 8 10 35 16 78
+              +1 519 991 6897
             </a>
           </div>
 
           <div className="space-y-1.5 text-[13px] text-[#333333]">
-            {['Instagram', 'Facebook', 'X.com', 'LinkedIn'].map((social) => (
+            <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#9A9A9A]">
+              Services
+            </p>
+            {[
+              'Preconstruction',
+              'Project Management',
+              'Construction Management',
+              'Estimation',
+            ].map((service) => (
+              <p key={service} className="text-[#333333]">
+                {service}
+              </p>
+            ))}
+          </div>
+
+          <div className="space-y-1.5 text-[13px] text-[#333333]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#9A9A9A]">
+              Social
+            </p>
+            {['Facebook', 'Instagram', 'LinkedIn'].map((social) => (
               <a
                 key={social}
                 href={`#${social.toLowerCase()}`}
@@ -72,7 +100,7 @@ export default function Footer() {
 
         {/* Bottom Legal Row */}
         <div className="mt-6 flex flex-col justify-between gap-3 text-[11.5px] text-[#9A9A9A] sm:flex-row sm:items-center">
-          <p>© 2025 Horizon Estate. All rights reserved.</p>
+          <p>© 2025 Damaru Projects. All rights reserved.</p>
           <a
             href="#privacy"
             onClick={(e) => e.preventDefault()}
