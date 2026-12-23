@@ -18,8 +18,19 @@ export default function Footer({ onScrollTo }) {
       <div className="mx-auto max-w-[1320px] px-6 md:px-10">
         {/* Top Newsletter + Navigation Columns */}
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
-          {/* Left: Newsletter & Contact Details */}
+          {/* Left: Brand Lockup, Newsletter & Contact Details */}
           <div className="lg:col-span-6">
+            <div className="mb-8 flex items-center gap-3">
+              <img
+                src="/images/damaru-logo.png"
+                alt="Damaru Projects logo"
+                className="h-9 w-auto object-contain brightness-0 invert"
+              />
+              <span className="text-[15px] font-extrabold uppercase tracking-[0.14em] text-white">
+                DAMARU PROJECTS
+              </span>
+            </div>
+
             <h3 className="text-[20px] font-medium tracking-[-0.02em] text-white">
               Stay updated on Damaru Projects
             </h3>
