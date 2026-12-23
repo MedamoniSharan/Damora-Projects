@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const STATEMENT =
-  'Damaru Projects is a professional project management and construction management firm dedicated to delivering comprehensive, efficient and quality-driven solutions throughout the entire project lifecycle.';
+  'Damora Projects is a professional project management and construction management firm dedicated to delivering comprehensive, efficient and quality-driven solutions throughout the entire project lifecycle.';
 
 const GALLERY_STRIPS = [
   { src: '/images/projects/kingston-1.jpg', alt: 'Princess St. Kingston Commercial Plaza' },
@@ -69,7 +69,7 @@ export default function AboutUs() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-[#888888]">
-              Why Damaru
+              Why Damora Projects
             </p>
             <p className="mt-4 max-w-[260px] text-[13px] leading-[1.6] text-[#7A7A7A]">
               21 Meadowdale Road, Vaughan
@@ -105,7 +105,7 @@ export default function AboutUs() {
                 and achieve project objectives.
               </p>
               <p>
-                At Damaru Projects, we understand that every project is unique. We are
+                At Damora Projects, we understand that every project is unique. We are
                 committed to providing tailored solutions that align with our
                 clients&apos; vision, budget and timelines while maintaining high
                 standards of integrity, transparency and professional excellence.

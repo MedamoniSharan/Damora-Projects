@@ -21,7 +21,7 @@ export default function Footer({ onScrollTo }) {
           {/* Left: Newsletter & Contact Details */}
           <div className="lg:col-span-6">
             <h3 className="text-[20px] font-medium tracking-[-0.02em] text-white">
-              Stay updated on Damaru Projects
+              Stay updated on Damora Projects
             </h3>
 
             <form
@@ -160,13 +160,13 @@ export default function Footer({ onScrollTo }) {
         {/* Giant Editorial Wordmark (findrealestate.com signature) */}
         <div className="mt-16 overflow-hidden border-b border-[#242424] pb-6">
           <div className="select-none text-[18vw] font-extrabold uppercase leading-[0.82] tracking-[-0.05em] text-white md:text-[14.5vw]">
-            DAMARU
+            DAMORA
           </div>
         </div>
 
         {/* Bottom Legal Row */}
         <div className="mt-6 flex flex-col justify-between gap-3 text-[11.5px] text-[#777777] sm:flex-row sm:items-center">
-          <p>© 2025 Damaru Projects. All rights reserved.</p>
+          <p>© 2025 Damora Projects. All rights reserved.</p>
           <div className="flex gap-6">
             <a
               href="#terms"

@@ -4,7 +4,7 @@ const TESTIMONIALS = [
   {
     id: 1,
     quote:
-      'Damaru Projects brought extraordinary clarity to our commercial plaza preconstruction. Their estimation accuracy and schedule discipline kept every consultant and trade aligned from day one.',
+      'Damora Projects brought extraordinary clarity to our commercial plaza preconstruction. Their estimation accuracy and schedule discipline kept every consultant and trade aligned from day one.',
     author: 'R. PATEL • KINGSTON COMMERCIAL GROUP',
     image: '/images/agent-carlos.jpg',
   },
@@ -18,7 +18,7 @@ const TESTIMONIALS = [
   {
     id: 3,
     quote:
-      'Transparent cost reporting, accountable site supervision, and seamless coordination across all stakeholders. Damaru Projects delivers exactly what they promise.',
+      'Transparent cost reporting, accountable site supervision, and seamless coordination across all stakeholders. Damora Projects delivers exactly what they promise.',
     author: 'M. CHEN • ONTARIO RETAIL PARTNERS',
     image: '/images/agent-marcus.jpg',
   },

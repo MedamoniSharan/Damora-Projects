@@ -63,7 +63,7 @@ export default function Hero({ onExplore, onBookCall }) {
         <img
           ref={bgRef}
           src="/images/prop-comporta-beach.jpg"
-          alt="Damaru Projects architectural excellence"
+          alt="Damora Projects architectural excellence"
           className="absolute inset-0 h-full w-full object-cover opacity-75 will-change-transform"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/70" />
@@ -109,7 +109,7 @@ export default function Hero({ onExplore, onBookCall }) {
       <section className="overflow-hidden bg-white py-14 md:py-20">
         <div ref={maskTextRef} className="mx-auto max-w-[1320px] px-6 text-center">
           <h2 className="damaru-masked-text select-none text-[21vw] font-extrabold uppercase leading-[0.86] tracking-[-0.05em] md:text-[17vw]">
-            DAMARU
+            DAMORA
           </h2>
           <p className="mt-4 text-[12px] font-medium uppercase tracking-[0.28em] text-[#888888]">
             Project &amp; Construction Management

@@ -71,7 +71,7 @@ export default function App() {
             setModal({
               title: 'Schedule a Consultation',
               subtitle:
-                'Speak directly with Damaru Projects regarding Preconstruction, Project Management, Construction Management, or Estimation.',
+                'Speak directly with Damora Projects regarding Preconstruction, Project Management, Construction Management, or Estimation.',
               ctaLabel: 'Request Consultation',
             })
           }
@@ -111,7 +111,7 @@ export default function App() {
         <SmartSelectionCTA
           onGetConsultation={() =>
             setModal({
-              title: 'Build With Damaru Projects',
+              title: 'Build With Damora Projects',
               subtitle:
                 'Tell us about your project vision, timeline, and budget.',
               ctaLabel: 'Request Consultation',
