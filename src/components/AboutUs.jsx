@@ -4,34 +4,57 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const PILLARS = [
-  'Preconstruction',
-  'Project Management',
-  'Construction Management',
-  'Estimation',
+const STATEMENT =
+  'Damaru Projects is a professional project management and construction management firm dedicated to delivering comprehensive, efficient and quality-driven solutions throughout the entire project lifecycle.';
+
+const GALLERY_STRIPS = [
+  { src: '/images/projects/kingston-1.jpg', alt: 'Princess St. Kingston Commercial Plaza' },
+  { src: '/images/how-it-works-house.jpg', alt: 'Modern Architectural Residence' },
+  { src: '/images/prop-island-retreat.jpg', alt: 'Waterfront Luxury Development' },
+  { src: '/images/projects/kingston-5.jpg', alt: 'Aerial Commercial Site Planning' },
 ];
 
-export default function AboutUs({ onGetConsultation }) {
+export default function AboutUs() {
   const sectionRef = useRef(null);
+  const wordsWrapRef = useRef(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from('.about-anim', {
-          y: 22,
+        // Scroll-linked word-by-word illumination (findrealestate.com signature)
+        const words = wordsWrapRef.current.querySelectorAll('.reveal-word');
+        gsap.fromTo(
+          words,
+          { color: '#D4D4D4' },
+          {
+            color: '#111111',
+            stagger: 0.04,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: wordsWrapRef.current,
+              start: 'top 80%',
+              end: 'bottom 45%',
+              scrub: true,
+            },
+          }
+        );
+
+        gsap.from('.about-strip-card', {
+          y: 28,
           opacity: 0,
           duration: 0.75,
-          stagger: 0.08,
+          stagger: 0.1,
           ease: 'power2.out',
           scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 80%',
+            trigger: '.about-strip-grid',
+            start: 'top 82%',
             once: true,
           },
         });
       });
     }, sectionRef);
+
     return () => ctx.revert();
   }, []);
 
@@ -39,81 +62,78 @@ export default function AboutUs({ onGetConsultation }) {
     <section
       id="about-us"
       ref={sectionRef}
-      className="bg-[#F7F7F7] pb-16 pt-2 md:pb-24"
+      className="border-t border-[#EFEFEF] bg-white py-20 md:py-28"
     >
-      <div className="mx-auto max-w-[1200px] px-6 md:px-10">
-        <div className="bg-white p-8 md:p-12">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            {/* Left Column: Heading, Tagline & Services */}
-            <div className="flex flex-col justify-between lg:col-span-5">
-              <div>
-                <p className="about-anim text-[11.5px] font-medium uppercase tracking-[0.08em] text-[#888888]">
-                  About Us
-                </p>
-                <h2 className="about-anim mt-3 text-[30px] font-normal leading-[1.15] tracking-[-0.03em] text-[#111111] md:text-[38px]">
-                  Precision in Planning.
-                  <br />
-                  Excellence in Delivery.
-                </h2>
+      <div className="mx-auto max-w-[1320px] px-6 md:px-10">
+        {/* Top Asymmetric Split */}
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-[#888888]">
+              Why Damaru
+            </p>
+            <p className="mt-4 max-w-[260px] text-[13px] leading-[1.6] text-[#7A7A7A]">
+              21 Meadowdale Road, Vaughan
+              <br />
+              Mon – Fri: 08:00 AM – 05:00 PM
+            </p>
+          </div>
 
-                <div className="about-anim mt-6 flex flex-wrap gap-2">
-                  {PILLARS.map((pillar) => (
-                    <span
-                      key={pillar}
-                      className="border border-[#E6E6E6] bg-[#FAFAFA] px-3 py-1.5 text-[11.5px] font-medium text-[#333333]"
-                    >
-                      {pillar}
-                    </span>
-                  ))}
-                </div>
-              </div>
+          <div className="lg:col-span-8">
+            <p
+              ref={wordsWrapRef}
+              className="text-[28px] font-normal leading-[1.22] tracking-[-0.025em] sm:text-[36px] md:text-[42px]"
+            >
+              {STATEMENT.split(' ').map((word, idx) => (
+                <span key={idx} className="reveal-word inline-block mr-[0.26em]">
+                  {word}
+                </span>
+              ))}
+            </p>
 
-              <div className="about-anim mt-8 border-t border-[#F0F0F0] pt-6">
-                <p className="text-[12.5px] text-[#7A7A7A]">
-                  21 Meadowdale Road, Vaughan • Mon – Fri: 08:00 AM – 05:00 PM
-                </p>
-                <button
-                  type="button"
-                  onClick={onGetConsultation}
-                  className="btn-press mt-4 bg-[#111111] px-5 py-2.5 text-[12.5px] font-medium text-white hover:bg-[#2a2a2a]"
-                >
-                  Schedule a consultation
-                </button>
-              </div>
-            </div>
-
-            {/* Right Column: Editorial Copy */}
-            <div className="space-y-4 text-[13.5px] leading-[1.7] text-[#555555] lg:col-span-7">
-              <p className="about-anim text-[15px] font-normal text-[#111111]">
-                Damaru Projects is a professional project management and construction
-                management firm dedicated to delivering comprehensive, efficient and
-                quality-driven solutions throughout the entire project lifecycle.
-              </p>
-              <p className="about-anim">
+            <div className="mt-10 grid grid-cols-1 gap-8 border-t border-[#EFEFEF] pt-8 text-[14px] leading-[1.7] text-[#555555] md:grid-cols-2">
+              <p>
                 From initial planning and pre-construction through project execution,
                 completion and final handover, we provide strategic oversight, meticulous
                 planning and effective coordination to ensure every project is managed
                 with precision, accountability and professionalism.
               </p>
-              <p className="about-anim">
+              <p>
                 Our approach is built on attention to detail, proactive problem-solving,
                 cost efficiency, schedule management and an unwavering commitment to
                 quality. We work collaboratively with clients, consultants, contractors
-                and other stakeholders to streamline project delivery, mitigate risks
-                and achieve project objectives.
-              </p>
-              <p className="about-anim">
-                At Damaru Projects, we understand that every project is unique. We are
-                committed to providing tailored solutions that align with our
-                clients&apos; vision, budget and timelines while maintaining high
-                standards of integrity, transparency and professional excellence.
-              </p>
-              <p className="about-anim font-medium text-[#111111]">
-                Our objective is simple: to transform our clients&apos; vision into
-                successful projects through efficient management, dependable execution
-                and exceptional quality.
+                and stakeholders to mitigate risks and achieve project objectives.
               </p>
             </div>
+          </div>
+        </div>
+
+        {/* 4-Card Architectural Strip (Chevron / Editorial style) */}
+        <div className="about-strip-grid mt-16 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
+          {GALLERY_STRIPS.map((item) => (
+            <div
+              key={item.src}
+              className="about-strip-card group aspect-[4/5] overflow-hidden bg-[#F3F3F3]"
+            >
+              <img
+                src={item.src}
+                alt={item.alt}
+                loading="lazy"
+                className="estate-card-img h-full w-full object-cover"
+              />
+            </div>
+          ))}
+        </div>
+
+        {/* Closing Editorial Statement */}
+        <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-4" />
+          <div className="lg:col-span-8">
+            <p className="text-[22px] font-normal leading-[1.4] tracking-[-0.02em] text-[#111111] md:text-[26px]">
+              &ldquo;At Damaru Projects, we understand that every project is unique. Our
+              objective is simple: to transform our clients&apos; vision into successful
+              projects through efficient management, dependable execution and exceptional
+              quality.&rdquo;
+            </p>
           </div>
         </div>
       </div>

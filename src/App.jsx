@@ -4,14 +4,13 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import PropertyExplorer from './components/PropertyExplorer';
-import HowItWorks from './components/HowItWorks';
-import ExpertAgents from './components/ExpertAgents';
-import InvestmentFacilities from './components/InvestmentFacilities';
-import InvestmentOffers from './components/InvestmentOffers';
-import SmartSelectionCTA from './components/SmartSelectionCTA';
-import FeaturedProjects from './components/FeaturedProjects';
 import AboutUs from './components/AboutUs';
+import HowItWorks from './components/HowItWorks';
+import DarkServices from './components/DarkServices';
+import FeaturedProjects from './components/FeaturedProjects';
+import PropertyExplorer from './components/PropertyExplorer';
+import TestimonialsSection from './components/TestimonialsSection';
+import SmartSelectionCTA from './components/SmartSelectionCTA';
 import Footer from './components/Footer';
 import ActionModal from './components/ActionModal';
 
@@ -67,12 +66,38 @@ export default function App() {
 
       <main>
         <Hero
+          onExplore={() => handleScrollTo('featured-projects')}
           onBookCall={() =>
             setModal({
-              title: 'Book a private call',
+              title: 'Schedule a Consultation',
               subtitle:
-                'Speak directly with a Damaru Projects senior advisor about upcoming off-market listings and tailored acquisitions.',
-              ctaLabel: 'Schedule call',
+                'Speak directly with Damaru Projects regarding Preconstruction, Project Management, Construction Management, or Estimation.',
+              ctaLabel: 'Request Consultation',
+            })
+          }
+        />
+
+        <AboutUs />
+
+        <HowItWorks
+          onStartProject={() =>
+            setModal({
+              title: 'Start Your Project',
+              subtitle:
+                '21 Meadowdale Road, Vaughan • +1 519 991 6897 • info@damaruprojects.ca',
+              ctaLabel: 'Request Consultation',
+            })
+          }
+        />
+
+        <DarkServices onOpenModal={setModal} onScrollTo={handleScrollTo} />
+
+        <FeaturedProjects
+          onInquire={(project) =>
+            setModal({
+              title: project.title,
+              subtitle: `${project.address} • ${project.architect} • ${project.date}`,
+              ctaLabel: 'Request Project Brief',
             })
           }
         />
@@ -81,74 +106,21 @@ export default function App() {
           onSelectProperty={(property) => setModal({ property })}
         />
 
-        <FeaturedProjects
-          onInquire={(project) =>
-            setModal({
-              title: project.title,
-              subtitle: `${project.address} • ${project.architect} • ${project.date}`,
-              ctaLabel: 'Request project brief',
-            })
-          }
-        />
-
-        <HowItWorks
-          onGetConsultation={() =>
-            setModal({
-              title: 'Get expert consultation',
-              subtitle:
-                'Receive a curated dossier with 3D virtual tours, architectural floorplans, and legal guidance.',
-              ctaLabel: 'Request consultation',
-            })
-          }
-        />
-
-        <ExpertAgents
-          onContactAgent={(agent) =>
-            setModal({
-              title: `Contact ${agent.name}`,
-              subtitle: `${agent.role} • ${agent.email} • ${agent.phone}`,
-              ctaLabel: `Send message to ${agent.name.split(' ')[0]}`,
-            })
-          }
-        />
-
-        <InvestmentFacilities />
-
-        <InvestmentOffers
-          onBookOffer={(offer) =>
-            setModal({
-              title: `Reserve ${offer.title}`,
-              subtitle: `${offer.location} • Minimum ${offer.investLabel}: ${offer.investAmount} • Projected IRR: ${offer.irr}`,
-              ctaLabel: 'Confirm reservation inquiry',
-            })
-          }
-        />
-
-        <AboutUs
-          onGetConsultation={() =>
-            setModal({
-              title: 'Schedule a consultation',
-              subtitle:
-                'Connect with Damaru Projects for Preconstruction, Project Management, Construction Management, or Estimation.',
-              ctaLabel: 'Request consultation',
-            })
-          }
-        />
+        <TestimonialsSection />
 
         <SmartSelectionCTA
-          onExplore={() => handleScrollTo('properties')}
           onGetConsultation={() =>
             setModal({
-              title: 'Get consultation',
+              title: 'Build With Damaru Projects',
               subtitle:
-                'Tell us what matters most in your next residence or investment asset.',
-              ctaLabel: 'Request consultation',
+                'Tell us about your project vision, timeline, and budget.',
+              ctaLabel: 'Request Consultation',
             })
           }
         />
       </main>
 
-      <Footer />
+      <Footer onScrollTo={handleScrollTo} />
 
       <ActionModal modal={modal} onClose={() => setModal(null)} />
     </div>

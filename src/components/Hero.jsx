@@ -1,70 +1,53 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowRight } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function Hero({ onBookCall }) {
+export default function Hero({ onExplore, onBookCall }) {
   const sectionRef = useRef(null);
-  const titleRef = useRef(null);
-  const subRef = useRef(null);
-  const btnRef = useRef(null);
-  const imgWrapRef = useRef(null);
-  const imgRef = useRef(null);
+  const bgRef = useRef(null);
+  const contentRef = useRef(null);
+  const maskTextRef = useRef(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        // Staggered architectural entrance
         const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-        tl.from(titleRef.current.querySelectorAll('.hero-line'), {
-          y: 38,
+        tl.from(contentRef.current.querySelectorAll('.hero-reveal'), {
+          y: 36,
           opacity: 0,
-          duration: 0.9,
+          duration: 0.95,
           stagger: 0.12,
-        })
-          .from(
-            subRef.current,
-            {
-              y: 18,
-              opacity: 0,
-              duration: 0.75,
-            },
-            '-=0.55'
-          )
-          .from(
-            btnRef.current,
-            {
-              y: 16,
-              opacity: 0,
-              duration: 0.65,
-            },
-            '-=0.5'
-          )
-          .from(
-            imgWrapRef.current,
-            {
-              y: 30,
-              opacity: 0,
-              scale: 0.985,
-              duration: 1.05,
-              ease: 'power2.out',
-            },
-            '-=0.55'
-          );
+        });
 
-        // Subtle continuous scrub parallax on the architectural render
-        gsap.to(imgRef.current, {
-          yPercent: 8,
+        // Full-bleed hero image parallax scrub
+        gsap.to(bgRef.current, {
+          yPercent: 14,
+          scale: 1.06,
           ease: 'none',
           scrollTrigger: {
             trigger: sectionRef.current,
             start: 'top top',
             end: 'bottom top',
             scrub: true,
+          },
+        });
+
+        // Image-masked DAMARU wordmark reveal
+        gsap.from(maskTextRef.current, {
+          y: 40,
+          opacity: 0,
+          duration: 1.0,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: maskTextRef.current,
+            start: 'top 85%',
+            once: true,
           },
         });
       });
@@ -74,54 +57,65 @@ export default function Hero({ onBookCall }) {
   }, []);
 
   return (
-    <section id="top" ref={sectionRef} className="relative bg-white pt-10 md:pt-14">
-      <div className="mx-auto max-w-[1200px] px-6 md:px-10">
-        {/* Top editorial row */}
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
-          <div className="max-w-[660px]">
-            <h1
-              ref={titleRef}
-              className="text-[44px] font-normal leading-[1.04] tracking-[-0.035em] text-[#111111] sm:text-[58px] md:text-[72px]"
+    <div id="top" ref={sectionRef}>
+      {/* Full-Bleed Architectural Hero */}
+      <section className="relative flex min-h-[88vh] items-center justify-center overflow-hidden bg-[#111111] px-6 pt-20 text-white">
+        <img
+          ref={bgRef}
+          src="/images/prop-comporta-beach.jpg"
+          alt="Damaru Projects architectural excellence"
+          className="absolute inset-0 h-full w-full object-cover opacity-75 will-change-transform"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/70" />
+
+        <div
+          ref={contentRef}
+          className="relative z-10 mx-auto max-w-[920px] text-center"
+        >
+          <p className="hero-reveal text-[12px] font-medium uppercase tracking-[0.2em] text-white/80">
+            Vaughan • Kingston • Greater Toronto Area
+          </p>
+          <h1 className="hero-reveal mt-4 text-[44px] font-semibold leading-[1.03] tracking-[-0.04em] sm:text-[64px] md:text-[84px]">
+            Precision in Planning.
+            <br />
+            Excellence in Delivery.
+          </h1>
+          <p className="hero-reveal mx-auto mt-6 max-w-[560px] text-[15px] leading-[1.6] text-white/85 md:text-[17px]">
+            End-to-end Preconstruction, Project Management, Construction Management,
+            and Estimation — transforming vision into landmark developments.
+          </p>
+
+          <div className="hero-reveal mt-9 flex flex-wrap items-center justify-center gap-3.5">
+            <button
+              type="button"
+              onClick={onExplore}
+              className="btn-press inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-[13.5px] font-medium text-[#111111] hover:bg-white/90"
             >
-              <span className="hero-line block">Find a place you</span>
-              <span className="hero-line block">will call home</span>
-            </h1>
-
-            <div ref={btnRef} className="mt-7">
-              <button
-                type="button"
-                onClick={onBookCall}
-                className="btn-press bg-[#111111] px-6 py-3 text-[13px] font-medium text-white hover:bg-[#2a2a2a]"
-              >
-                Book a call
-              </button>
-            </div>
+              Explore Projects
+              <ArrowRight className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={onBookCall}
+              className="btn-press inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-7 py-3.5 text-[13.5px] font-medium text-white backdrop-blur-sm hover:bg-white/20"
+            >
+              Schedule Consultation
+            </button>
           </div>
+        </div>
+      </section>
 
-          <p
-            ref={subRef}
-            className="max-w-[275px] pt-2 text-[13px] font-normal leading-[1.55] text-[#7A7A7A]"
-          >
-            With us you will find not just accommodation, but a place where your new life
-            begins, full of cosiness and possibilities.
+      {/* Oversized Image-Masked Brand Reveal (findrealestate.com signature) */}
+      <section className="overflow-hidden bg-white py-14 md:py-20">
+        <div ref={maskTextRef} className="mx-auto max-w-[1320px] px-6 text-center">
+          <h2 className="damaru-masked-text select-none text-[21vw] font-extrabold uppercase leading-[0.86] tracking-[-0.05em] md:text-[17vw]">
+            DAMARU
+          </h2>
+          <p className="mt-4 text-[12px] font-medium uppercase tracking-[0.28em] text-[#888888]">
+            Project &amp; Construction Management
           </p>
         </div>
-      </div>
-
-      {/* Full-width Architectural Hero Render */}
-      <div
-        ref={imgWrapRef}
-        className="mx-auto mt-2 max-w-[1200px] overflow-hidden px-0 md:mt-[-18px] md:px-10"
-      >
-        <div className="relative overflow-hidden bg-white">
-          <img
-            ref={imgRef}
-            src="/images/hero-house.jpg"
-            alt="Modern dark architectural villa with glass balcony and sports coupe"
-            className="w-full object-cover will-change-transform"
-          />
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

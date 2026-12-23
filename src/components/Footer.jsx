@@ -1,113 +1,188 @@
-export default function Footer() {
-  return (
-    <footer className="border-t border-[#ECECEC] bg-white pt-14 pb-10">
-      <div className="mx-auto max-w-[1200px] px-6 md:px-10">
-        {/* Top Row */}
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
-          <h2 className="max-w-[440px] text-[24px] font-normal leading-[1.2] tracking-[-0.02em] text-[#111111] md:text-[28px]">
-            We help you discover and own the
-            <br />
-            world&apos;s finest real estate
-          </h2>
+import { useState } from 'react';
+import { ArrowRight, Check } from 'lucide-react';
 
-          {/* Trustpilot Badge */}
-          <div className="flex flex-col items-start md:items-start">
-            <div className="flex items-center gap-1.5 text-[15px] font-semibold text-[#111111]">
-              <span className="text-[#00B67A]">★</span>
-              <span>Trustpilot</span>
-            </div>
-            <div className="mt-2 flex items-center gap-2.5">
-              <div className="flex gap-1">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <span
-                    key={star}
-                    className="flex h-6 w-6 items-center justify-center bg-[#00B67A] text-[13px] text-white"
-                  >
-                    ★
-                  </span>
-                ))}
+export default function Footer({ onScrollTo }) {
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSubscribed(true);
+    setEmail('');
+    setTimeout(() => setSubscribed(false), 3000);
+  };
+
+  return (
+    <footer id="footer" className="bg-[#111111] pt-20 pb-8 text-white">
+      <div className="mx-auto max-w-[1320px] px-6 md:px-10">
+        {/* Top Newsletter + Navigation Columns */}
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
+          {/* Left: Newsletter & Contact Details */}
+          <div className="lg:col-span-6">
+            <h3 className="text-[20px] font-medium tracking-[-0.02em] text-white">
+              Stay updated on Damaru Projects
+            </h3>
+
+            <form
+              onSubmit={handleSubscribe}
+              className="mt-5 flex max-w-[420px] items-center border-b border-[#3A3A3A] pb-2.5 focus-within:border-white transition-colors"
+            >
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter email address"
+                className="w-full bg-transparent text-[14px] text-white placeholder-[#777777] outline-none"
+              />
+              <button
+                type="submit"
+                className="ml-3 text-white transition-transform hover:translate-x-1"
+                aria-label="Subscribe"
+              >
+                {subscribed ? (
+                  <Check className="h-4 w-4 text-[#00B67A]" />
+                ) : (
+                  <ArrowRight className="h-4 w-4" />
+                )}
+              </button>
+            </form>
+
+            {/* Contact Info Grid */}
+            <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-4">
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.08em] text-[#777777]">
+                  Head Office
+                </p>
+                <p className="mt-2 text-[13px] leading-[1.55] text-white">
+                  21 Meadowdale Road,
+                  <br />
+                  Vaughan, ON
+                </p>
               </div>
-              <span className="text-[11.5px] text-[#7A7A7A]">7,200 reviews</span>
+
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.08em] text-[#777777]">
+                  Email Us
+                </p>
+                <a
+                  href="mailto:info@damaruprojects.ca"
+                  className="mt-2 block text-[13px] text-white transition-opacity hover:opacity-70"
+                >
+                  info@damaruprojects.ca
+                </a>
+              </div>
+
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.08em] text-[#777777]">
+                  Call Us
+                </p>
+                <a
+                  href="tel:+15199916897"
+                  className="mt-2 block text-[13px] text-white transition-opacity hover:opacity-70"
+                >
+                  +1 519 991 6897
+                </a>
+              </div>
+
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.08em] text-[#777777]">
+                  Business Hours
+                </p>
+                <p className="mt-2 text-[12.5px] leading-[1.55] text-white">
+                  Mon – Fri
+                  <br />
+                  08:00 AM – 05:00 PM
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Links & Socials */}
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-6 lg:justify-items-end">
+            <div className="space-y-2.5 text-[15px] font-medium">
+              <p className="text-[11px] font-normal uppercase tracking-[0.08em] text-[#777777]">
+                Navigation
+              </p>
+              {[
+                { label: 'Projects', target: 'featured-projects' },
+                { label: 'Portfolio', target: 'properties' },
+                { label: 'Services', target: 'services' },
+                { label: 'About Us', target: 'about-us' },
+                { label: 'Process', target: 'how-it-works' },
+              ].map((link) => (
+                <button
+                  key={link.target}
+                  type="button"
+                  onClick={() => onScrollTo(link.target)}
+                  className="block text-left text-white transition-opacity hover:opacity-65"
+                >
+                  {link.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="space-y-2.5 text-[14px]">
+              <p className="text-[11px] uppercase tracking-[0.08em] text-[#777777]">
+                Services
+              </p>
+              {[
+                'Preconstruction',
+                'Project Management',
+                'Construction Management',
+                'Estimation',
+              ].map((srv) => (
+                <p key={srv} className="text-[#CCCCCC]">
+                  {srv}
+                </p>
+              ))}
+            </div>
+
+            <div className="space-y-2.5 text-[14px]">
+              <p className="text-[11px] uppercase tracking-[0.08em] text-[#777777]">
+                Social
+              </p>
+              {['Facebook', 'Instagram', 'LinkedIn'].map((social) => (
+                <a
+                  key={social}
+                  href={`#${social.toLowerCase()}`}
+                  onClick={(e) => e.preventDefault()}
+                  className="block text-white transition-opacity hover:opacity-65"
+                >
+                  {social}
+                </a>
+              ))}
             </div>
           </div>
         </div>
 
-        {/* Middle Contact, Services, Hours & Social Row */}
-        <div className="mt-14 grid grid-cols-1 gap-8 border-b border-[#EFEFEF] pb-12 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <div className="flex flex-col text-[12px] font-bold uppercase tracking-[0.06em] leading-[1.08] text-[#111111]">
-              <span>DAMARU</span>
-              <span>PROJECTS</span>
-            </div>
-            <p className="mt-3 text-[12.5px] leading-relaxed text-[#7A7A7A]">
-              21 Meadowdale Road, Vaughan
-            </p>
-            <p className="mt-1.5 text-[12px] text-[#7A7A7A]">
-              Mon – Fri: 08:00 AM – 05:00 PM
-            </p>
-          </div>
-
-          <div className="space-y-1.5 text-[13px] text-[#111111]">
-            <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#9A9A9A]">
-              Contact
-            </p>
-            <a
-              href="mailto:info@damaruprojects.ca"
-              className="block transition-opacity hover:opacity-70"
-            >
-              info@damaruprojects.ca
-            </a>
-            <a
-              href="tel:+15199916897"
-              className="block transition-opacity hover:opacity-70"
-            >
-              +1 519 991 6897
-            </a>
-          </div>
-
-          <div className="space-y-1.5 text-[13px] text-[#333333]">
-            <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#9A9A9A]">
-              Services
-            </p>
-            {[
-              'Preconstruction',
-              'Project Management',
-              'Construction Management',
-              'Estimation',
-            ].map((service) => (
-              <p key={service} className="text-[#333333]">
-                {service}
-              </p>
-            ))}
-          </div>
-
-          <div className="space-y-1.5 text-[13px] text-[#333333]">
-            <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#9A9A9A]">
-              Social
-            </p>
-            {['Facebook', 'Instagram', 'LinkedIn'].map((social) => (
-              <a
-                key={social}
-                href={`#${social.toLowerCase()}`}
-                onClick={(e) => e.preventDefault()}
-                className="block transition-colors hover:text-[#111111]"
-              >
-                {social}
-              </a>
-            ))}
+        {/* Giant Editorial Wordmark (findrealestate.com signature) */}
+        <div className="mt-16 overflow-hidden border-b border-[#242424] pb-6">
+          <div className="select-none text-[18vw] font-extrabold uppercase leading-[0.82] tracking-[-0.05em] text-white md:text-[14.5vw]">
+            DAMARU
           </div>
         </div>
 
         {/* Bottom Legal Row */}
-        <div className="mt-6 flex flex-col justify-between gap-3 text-[11.5px] text-[#9A9A9A] sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col justify-between gap-3 text-[11.5px] text-[#777777] sm:flex-row sm:items-center">
           <p>© 2025 Damaru Projects. All rights reserved.</p>
-          <a
-            href="#privacy"
-            onClick={(e) => e.preventDefault()}
-            className="transition-colors hover:text-[#111111]"
-          >
-            Privacy policy
-          </a>
+          <div className="flex gap-6">
+            <a
+              href="#terms"
+              onClick={(e) => e.preventDefault()}
+              className="transition-colors hover:text-white"
+            >
+              Terms of Service
+            </a>
+            <a
+              href="#privacy"
+              onClick={(e) => e.preventDefault()}
+              className="transition-colors hover:text-white"
+            >
+              Privacy Policy
+            </a>
+          </div>
         </div>
       </div>
     </footer>
