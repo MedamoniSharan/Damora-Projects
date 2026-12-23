@@ -101,7 +101,19 @@ export default function AboutUs() {
                 Our approach is built on attention to detail, proactive problem-solving,
                 cost efficiency, schedule management and an unwavering commitment to
                 quality. We work collaboratively with clients, consultants, contractors
-                and stakeholders to mitigate risks and achieve project objectives.
+                and other stakeholders to streamline project delivery, mitigate risks
+                and achieve project objectives.
+              </p>
+              <p>
+                At Damaru Projects, we understand that every project is unique. We are
+                committed to providing tailored solutions that align with our
+                clients&apos; vision, budget and timelines while maintaining high
+                standards of integrity, transparency and professional excellence.
+              </p>
+              <p className="font-medium text-[#111111]">
+                Our objective is simple: to transform our clients&apos; vision into
+                successful projects through efficient management, dependable execution
+                and exceptional quality.
               </p>
             </div>
           </div>
@@ -124,15 +136,12 @@ export default function AboutUs() {
           ))}
         </div>
 
-        {/* Closing Editorial Statement */}
-        <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        {/* Closing Tagline */}
+        <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12 md:mt-16">
           <div className="lg:col-span-4" />
           <div className="lg:col-span-8">
-            <p className="text-[22px] font-normal leading-[1.4] tracking-[-0.02em] text-[#111111] md:text-[26px]">
-              &ldquo;At Damaru Projects, we understand that every project is unique. Our
-              objective is simple: to transform our clients&apos; vision into successful
-              projects through efficient management, dependable execution and exceptional
-              quality.&rdquo;
+            <p className="text-[24px] font-medium leading-[1.3] tracking-[-0.02em] text-[#111111] md:text-[30px]">
+              Precision in Planning. Excellence in Delivery.
             </p>
           </div>
         </div>
