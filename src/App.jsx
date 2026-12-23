@@ -10,6 +10,7 @@ import ExpertAgents from './components/ExpertAgents';
 import InvestmentFacilities from './components/InvestmentFacilities';
 import InvestmentOffers from './components/InvestmentOffers';
 import SmartSelectionCTA from './components/SmartSelectionCTA';
+import FeaturedProjects from './components/FeaturedProjects';
 import AboutUs from './components/AboutUs';
 import Footer from './components/Footer';
 import ActionModal from './components/ActionModal';
@@ -78,6 +79,16 @@ export default function App() {
 
         <PropertyExplorer
           onSelectProperty={(property) => setModal({ property })}
+        />
+
+        <FeaturedProjects
+          onInquire={(project) =>
+            setModal({
+              title: project.title,
+              subtitle: `${project.address} • ${project.architect} • ${project.date}`,
+              ctaLabel: 'Request project brief',
+            })
+          }
         />
 
         <HowItWorks

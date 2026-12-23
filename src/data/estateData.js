@@ -1,4 +1,67 @@
+export const FEATURED_COMMERCIAL_PROJECT = {
+  id: 'kingston-princess-st',
+  title: 'Proposed Commercial & Offices',
+  address: '3119 – 3123 Princess St., Kingston, ON',
+  architect: 'n Architecture Inc',
+  status: "Issued for Client's Review",
+  date: '06th October 2026',
+  services: ['Preconstruction', 'Project Management', 'Construction Management', 'Estimation'],
+  description:
+    'Two-storey brick-and-glazing commercial retail and office plaza at 3119–3123 Princess Street in Kingston, Ontario, featuring corner anchor retail, landscaped pedestrian frontage, rear surface parking, and pylon signage.',
+  views: [
+    {
+      label: 'Main Corner Perspective',
+      image: '/images/projects/kingston-1.jpg',
+    },
+    {
+      label: 'West Retail Elevation',
+      image: '/images/projects/kingston-2.jpg',
+    },
+    {
+      label: 'East Entrance Elevation',
+      image: '/images/projects/kingston-3.jpg',
+    },
+    {
+      label: 'Rear Parking & Courtyard',
+      image: '/images/projects/kingston-4.jpg',
+    },
+    {
+      label: 'Aerial Street Corner',
+      image: '/images/projects/kingston-5.jpg',
+    },
+    {
+      label: 'Aerial Site & Parking Plan',
+      image: '/images/projects/kingston-6.jpg',
+    },
+  ],
+};
+
 export const PROPERTIES = [
+  {
+    id: 'kingston-princess-st',
+    title: 'Princess St. Commercial & Offices',
+    price: 0,
+    priceLabel: 'Commercial',
+    location: 'Canada/Ontario/Kingston • 3119–3123 Princess St.',
+    country: 'Canada',
+    category: 'Commercial properties',
+    type: 'Commercial plaza',
+    area: 2800,
+    floors: '2 floors',
+    beds: '12+ units',
+    baths: 'Oct 2026',
+    image: '/images/projects/kingston-1.jpg',
+    gallery: [
+      '/images/projects/kingston-1.jpg',
+      '/images/projects/kingston-2.jpg',
+      '/images/projects/kingston-3.jpg',
+      '/images/projects/kingston-4.jpg',
+      '/images/projects/kingston-5.jpg',
+      '/images/projects/kingston-6.jpg',
+    ],
+    description:
+      'Proposed Commercial & Offices at 3119–3123 Princess St., Kingston, ON (n Architecture Inc). Managed across Preconstruction, Estimation, Project Management, and Construction Management.',
+  },
   {
     id: 'serenity-tower',
     title: 'Serenity Tower',

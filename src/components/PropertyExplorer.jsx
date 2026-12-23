@@ -153,6 +153,7 @@ export default function PropertyExplorer({ onSelectProperty }) {
                   className="w-full appearance-none border border-[#E6E6E6] bg-white px-3.5 py-2.5 pr-9 text-[12.5px] text-[#333333] outline-none transition-colors focus:border-[#111111]"
                 >
                   <option>All countries</option>
+                  <option>Canada</option>
                   <option>USA</option>
                   <option>Bahamas</option>
                   <option>Portugal</option>

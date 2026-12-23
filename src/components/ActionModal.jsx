@@ -6,10 +6,17 @@ export default function ActionModal({ modal, onClose }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [note, setNote] = useState('');
+  const [activePhotoIdx, setActivePhotoIdx] = useState(0);
 
   if (!modal) return null;
 
   const isProperty = Boolean(modal.property);
+  const gallery = isProperty && modal.property.gallery?.length
+    ? modal.property.gallery
+    : isProperty
+    ? [modal.property.image]
+    : [];
+  const currentImg = gallery[activePhotoIdx] || gallery[0];
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -43,13 +50,31 @@ export default function ActionModal({ modal, onClose }) {
 
         {isProperty && (
           <div className="mb-5">
-            <div className="mb-4 aspect-[16/10] w-full overflow-hidden bg-[#F5F5F5]">
+            <div className="mb-3 aspect-[16/10] w-full overflow-hidden bg-[#F5F5F5]">
               <img
-                src={modal.property.image}
+                src={currentImg}
                 alt={modal.property.title}
                 className="h-full w-full object-cover"
               />
             </div>
+            {gallery.length > 1 && (
+              <div className="mb-4 flex gap-2 overflow-x-auto pb-1">
+                {gallery.map((src, idx) => (
+                  <button
+                    key={src}
+                    type="button"
+                    onClick={() => setActivePhotoIdx(idx)}
+                    className={`h-11 w-16 shrink-0 overflow-hidden border transition-all ${
+                      idx === activePhotoIdx
+                        ? 'border-[#111111] opacity-100'
+                        : 'border-transparent opacity-60 hover:opacity-100'
+                    }`}
+                  >
+                    <img src={src} alt="" className="h-full w-full object-cover" />
+                  </button>
+                ))}
+              </div>
+            )}
             <div className="flex items-baseline justify-between gap-4">
               <h3 className="text-[22px] font-medium tracking-tight text-[#111111]">
                 {modal.property.title}
