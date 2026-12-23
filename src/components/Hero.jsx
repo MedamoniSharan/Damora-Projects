@@ -170,7 +170,7 @@ export default function Hero({ onExplore }) {
       {/* Layer 1 (z-10): Centered Headline, Subheadline & Black Pill CTA in Upper Sky */}
       <div
         ref={textGroupRef}
-        className="relative z-10 mx-auto flex max-w-[960px] flex-col items-center px-5 pt-16 text-center sm:pt-20 md:pt-[74px]"
+        className="relative z-10 mx-auto flex max-w-[960px] flex-col items-center px-5 pt-20 text-center sm:pt-24 md:pt-[108px]"
       >
         <h1 className="hero-intro text-[36px] font-semibold leading-[1.06] tracking-[-0.04em] text-[#111111] sm:text-[60px] md:text-[78px]">
           <span className="opacity-65">Precision </span>
@@ -200,7 +200,7 @@ export default function Hero({ onExplore }) {
       {/* Layer 2 (z-20): Architectural Building Cutout Rising Over Hero Text */}
       <div
         ref={buildingIntroRef}
-        className="pointer-events-none absolute -bottom-[14%] left-1/2 z-20 w-[138%] max-w-[1440px] -translate-x-1/2 sm:-bottom-[20%] sm:w-[110%] md:-bottom-[24%] md:w-[104%]"
+        className="pointer-events-none absolute -bottom-[6%] left-1/2 z-20 w-[138%] max-w-[1440px] -translate-x-1/2 sm:-bottom-[11%] sm:w-[110%] md:-bottom-[15%] md:w-[104%]"
       >
         <div ref={buildingRef} className="will-change-transform">
           <img
